@@ -8,7 +8,8 @@ public class PairGamePlayManager : MonoBehaviour
     [Header("References")]
     public BoardManager boardManager;
     [Header("Config")]
-    public LevelConfig config;
+    public List<LevelConfig> levels = new List<LevelConfig>();
+    private LevelConfig config;
     public UiManager uiManager;
     public GameState CurrentState { get; private set; }
     private Card firstSelected;
@@ -18,19 +19,14 @@ public class PairGamePlayManager : MonoBehaviour
     private int totalMatchesNeeded;
     private int currentMatches;
     private int score;
-
     private void Awake()
     {
         Instance = this;
     }
 
-    private void Start()
+    public void StartGame(int levelIndex)
     {
-
-        StartGame();
-    }
-    public void StartGame()
-    {
+        config = levels[levelIndex];
         CurrentState = GameState.Preparing;
         score = 0;
         currentMatches = 0;
@@ -49,7 +45,6 @@ public class PairGamePlayManager : MonoBehaviour
     }
     IEnumerator PreviewRoutine()
     {
-
         foreach (var card in boardManager.allCards)
             card.Reveal();
         yield return new WaitForSeconds(config.revealTimeOnStart);
@@ -97,11 +92,6 @@ public class PairGamePlayManager : MonoBehaviour
     void GameCompleted()
     {
         CurrentState = GameState.Completed;
-    }
-
-    public void RestartGame()
-    {
-        StartGame();
     }
     void OnCardClicked(Card card)
     {

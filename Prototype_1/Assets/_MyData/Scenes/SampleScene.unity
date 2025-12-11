@@ -508,6 +508,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pairMatchedCount: {fileID: 41646396}
   currentScore: {fileID: 2036435011}
+  dropdownLevelSelect: {fileID: 2096559445}
   homeMenu: {fileID: 1549731024}
 --- !u!1 &304057256
 GameObject:
@@ -1614,7 +1615,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 2}
-  m_SizeDelta: {x: 0, y: 150}
+  m_SizeDelta: {x: 0, y: 200}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &850952817
 MonoBehaviour:
@@ -2600,7 +2601,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -247}
+  m_AnchoredPosition: {x: 0, y: -354}
   m_SizeDelta: {x: 400, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1793970834
@@ -2727,7 +2728,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   boardManager: {fileID: 774527043}
-  config: {fileID: 11400000, guid: 5eaa187d2b488e94db427d719d90496d, type: 2}
+  levels:
+  - {fileID: 11400000, guid: 5eaa187d2b488e94db427d719d90496d, type: 2}
+  - {fileID: 11400000, guid: e18b0a0f45199264a827d06effea33f5, type: 2}
+  - {fileID: 11400000, guid: 34b84a96df635174eb268014fa7a4a85, type: 2}
+  - {fileID: 11400000, guid: cb35cf330848e6840a9c9358d910398f, type: 2}
   uiManager: {fileID: 193309177}
 --- !u!4 &1945442659
 Transform:

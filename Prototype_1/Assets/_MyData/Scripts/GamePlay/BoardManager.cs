@@ -78,12 +78,17 @@ public class BoardManager : MonoBehaviour
         Rect rect = boardArea.rect;
 
         float width = rect.width - grid.padding.left - grid.padding.right;
-        float height = rect.height - grid.padding.top - grid.padding.bottom;
+        float height = rect.height - grid.spacing.y - grid.padding.bottom;
 
         float cellWidth = (width - grid.spacing.x * (columns - 1)) / columns;
         float cellHeight = (height - grid.spacing.y * (rows - 1)) / rows;
 
         float cellSize = Mathf.Floor(Mathf.Min(cellWidth, cellHeight));
+
+        float minSize = Mathf.Min(minCellSize.x, minCellSize.y);
+        float maxSize = Mathf.Min(maxCellSize.x, maxCellSize.y);
+
+        cellSize = Mathf.Clamp(cellSize, minSize, maxSize);
 
         grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
         grid.constraintCount = columns;

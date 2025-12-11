@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 44bbbd7340064b04eaf17a3aab6d8e60, type: 3}
-  m_Name: Level_1
+  m_Name: Level 1
   m_EditorClassIdentifier: 
-  rows: 5
-  columns: 6
+  rows: 2
+  columns: 2
   availableCards:
   - {fileID: 11400000, guid: 55403944b6c631842b539f01adcf77e0, type: 2}
   - {fileID: 11400000, guid: 5e3424be8f648314198b0a4e0d3d77b6, type: 2}
