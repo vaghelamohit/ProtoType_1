@@ -2,12 +2,12 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using System;
-public class Card : MonoBehaviour
+public class Card : MonoBehaviour, IPointerClickHandler
 {
     [Header("References")]
     public Image frontImage;
-    public GameObject frontRoot;
-    public GameObject backRoot;
+    public GameObject frontCard;
+    public GameObject backCard;
 
     public CardData Data { get; private set; }
     public bool IsRevealed { get; private set; }
@@ -27,31 +27,31 @@ public class Card : MonoBehaviour
     {
         if (IsMatched) return;
         IsRevealed = true;
-        frontRoot.SetActive(true);
-        backRoot.SetActive(false);
-        // TODO: add flip animation if needed
+        frontCard.SetActive(true);
+        backCard.SetActive(false);
+
     }
 
     public void Hide()
     {
         if (IsMatched) return;
         IsRevealed = false;
-        frontRoot.SetActive(false);
-        backRoot.SetActive(true);
+        frontCard.SetActive(false);
+        backCard.SetActive(true);
     }
 
     public void SetMatched()
     {
         IsMatched = true;
         IsRevealed = true;
-        // Optionally disable collider / interaction
+
     }
 
     public void HideImmediate()
     {
         IsRevealed = false;
-        frontRoot.SetActive(false);
-        backRoot.SetActive(true);
+        frontCard.SetActive(false);
+        backCard.SetActive(true);
     }
 
     public void OnPointerClick(PointerEventData eventData)
