@@ -50,12 +50,11 @@ public class BoardManager : MonoBehaviour
     {
         int pairCount = totalSlots / 2;
         var result = new List<CardData>();
-        // Simple approach: just take first pairCount from availableCards
         for (int i = 0; i < pairCount; i++)
         {
             var data = config.availableCards[i % config.availableCards.Count];
             result.Add(data);
-            result.Add(data); // add duplicate for pair
+            result.Add(data);
         }
         return result;
     }
