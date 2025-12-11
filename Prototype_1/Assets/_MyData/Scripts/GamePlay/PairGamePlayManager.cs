@@ -9,6 +9,7 @@ public class PairGamePlayManager : MonoBehaviour
     public BoardManager boardManager;
     [Header("Config")]
     public LevelConfig config;
+    public UiManager uiManager;
     public GameState CurrentState { get; private set; }
     private Card firstSelected;
     private Card secondSelected;
@@ -35,6 +36,8 @@ public class PairGamePlayManager : MonoBehaviour
         currentMatches = 0;
         boardManager.CreateBoard(config, OnCardClicked);
         totalMatchesNeeded = (config.rows * config.columns) / 2;
+        uiManager.UpdateScoreUI(score);
+        uiManager.UpdatePairMatchedUI(currentMatches, totalMatchesNeeded);
         if (config.revealTimeOnStart > 0)
         {
             StartCoroutine(PreviewRoutine());
@@ -65,7 +68,8 @@ public class PairGamePlayManager : MonoBehaviour
             secondSelected.SetMatched();
             currentMatches++;
             score += config.scorePerMatch;
-
+            uiManager.UpdateScoreUI(score);
+            uiManager.UpdatePairMatchedUI(currentMatches, totalMatchesNeeded);
             // Check win
             if (currentMatches >= totalMatchesNeeded)
             {
@@ -77,6 +81,7 @@ public class PairGamePlayManager : MonoBehaviour
         {
             Debug.Log("Not Matched");
             score += config.scorePenaltyMismatch;
+            uiManager.UpdateScoreUI(score);
             firstSelected.ShakeMismatch();
             secondSelected.ShakeMismatch();
             yield return new WaitForSeconds(config.mismatchHideDelay);
