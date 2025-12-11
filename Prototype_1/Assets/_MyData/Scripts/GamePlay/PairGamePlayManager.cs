@@ -65,10 +65,12 @@ public class PairGamePlayManager : MonoBehaviour
             score += config.scorePerMatch;
             uiManager.UpdateScoreUI(score);
             uiManager.UpdatePairMatchedUI(currentMatches, totalMatchesNeeded);
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.matchedPairSfx);
             // Check win
             if (currentMatches >= totalMatchesNeeded)
             {
                 Debug.Log("you Win");
+
                 GameCompleted();
             }
         }
@@ -79,6 +81,7 @@ public class PairGamePlayManager : MonoBehaviour
             uiManager.UpdateScoreUI(score);
             firstSelected.ShakeMismatch();
             secondSelected.ShakeMismatch();
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.misMatchedPairSfx);
             yield return new WaitForSeconds(config.mismatchHideDelay);
             firstSelected.Hide();
             secondSelected.Hide();
@@ -92,6 +95,7 @@ public class PairGamePlayManager : MonoBehaviour
     void GameCompleted()
     {
         CurrentState = GameState.Completed;
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.gameCompleteSfx);
     }
     void OnCardClicked(Card card)
     {
@@ -100,7 +104,7 @@ public class PairGamePlayManager : MonoBehaviour
 
         if (card == firstSelected || card.IsRevealed)
             return;
-
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.cardClikSfx);
         card.Reveal();
 
         if (firstSelected == null)
